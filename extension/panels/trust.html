@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="trust.css" />
+    <title>Trust Lens</title>
+  </head>
+  <body>
+    <div class="panel">
+      <header class="panel__header">
+        <h1>Trust Lens</h1>
+        <p>Assess the reliability of highlighted copy in one click.</p>
+      </header>
+
+      <section class="card card-input">
+        <div class="card__section">
+          <label class="toggle">
+            <input type="checkbox" id="selectionToggle" checked />
+            <span class="toggle__track" aria-hidden="true">
+              <span class="toggle__thumb"></span>
+            </span>
+            <span class="toggle__label">Use selected text from page</span>
+          </label>
+          <p class="selection-status" id="selectionStatus">
+            Looking for highlighted text…
+          </p>
+        </div>
+
+        <label class="input-label" for="manualText">
+          Paste or edit text (used when no selection is found)
+        </label>
+        <textarea
+          id="manualText"
+          rows="8"
+          placeholder="Paste copy here if nothing is selected on the page."
+        ></textarea>
+
+        <button id="analyzeButton" class="primary-button">Run Trust Lens</button>
+        <p class="analysis-status" id="analysisStatus" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card card-output" id="scoreCard">
+        <div class="card__title">
+          <h2>Trust Score</h2>
+          <span class="card__subtitle">0–100 scale</span>
+        </div>
+        <div class="score-ring" id="scoreRing">
+          <div class="score-ring__value">
+            <span id="scoreValue">--</span>
+            <small>/100</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="card card-output">
+        <div class="card__title">
+          <h2>Explanation</h2>
+        </div>
+        <p id="summaryText" class="body-text">
+          Run Trust Lens to see a concise explanation of risk signals.
+        </p>
+      </section>
+
+      <section class="card card-output">
+        <div class="card__title">
+          <h2>Highlighted view</h2>
+          <span class="card__subtitle">Hover to see why text was flagged</span>
+        </div>
+        <div id="highlightContainer" class="highlight-container">
+          <p>Results will render here once analysis runs.</p>
+        </div>
+      </section>
+
+      <section class="card card-output">
+        <div class="card__title">
+          <h2>Suggestions</h2>
+        </div>
+        <ul id="suggestionsList" class="suggestions-list">
+          <li>Trust Lens will surface actionable recommendations here.</li>
+        </ul>
+      </section>
+
+      <section class="card card-output">
+        <div class="card__title">
+          <h2>Optional rewrite</h2>
+          <button id="copyRewrite" class="ghost-button">Copy</button>
+        </div>
+        <textarea id="rewriteText" class="rewrite-text" readonly>
+Nothing to rewrite yet. Run Trust Lens for a softened version.</textarea
+        >
+      </section>
+    </div>
+    <div class="loading-indicator" aria-hidden="true"></div>
+    <script src="trust.js"></script>
+  </body>
+</html>

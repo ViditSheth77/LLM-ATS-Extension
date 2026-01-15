@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="ats.css" />
+    <title>ATS Resume Checker</title>
+  </head>
+  <body>
+    <div class="panel">
+      <header class="panel__header">
+        <h1>ATS Resume Checker</h1>
+        <p>Gauge alignment between your resume and a job post without leaving the page.</p>
+      </header>
+
+      <section class="card">
+        <div class="card__title">
+          <h2>Resume</h2>
+          <span class="card__subtitle">Paste or upload .txt</span>
+        </div>
+        <textarea
+          id="resumeText"
+          rows="10"
+          placeholder="Paste your resume content here (no need for formatting)."
+        ></textarea>
+        <div class="upload">
+          <label for="resumeFile" class="ghost-button">Upload .txt</label>
+          <input type="file" id="resumeFile" accept=".txt,.pdf,text/plain,application/pdf" hidden />
+          <span id="resumeUploadStatus" class="status-text">No file uploaded.</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card__title">
+          <h2>Job description</h2>
+          <div class="card__actions">
+            <button id="autoExtractButton" class="ghost-button">Auto-extract from page</button>
+          </div>
+        </div>
+        <textarea
+          id="jobText"
+          rows="8"
+          placeholder="Paste the role summary or click Auto-extract."
+        ></textarea>
+        <p id="jobStatus" class="status-text">Waiting for job description.</p>
+      </section>
+
+      <section class="card">
+        <button id="atsAnalyzeButton" class="primary-button">Check ATS Match</button>
+        <p id="atsStatus" class="status-text" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card card-output">
+        <div class="card__title">
+          <h2>ATS Match Score</h2>
+          <span class="card__subtitle">0–100 scale</span>
+        </div>
+        <div class="score-ring" id="atsScoreRing">
+          <div class="score-ring__value">
+            <span id="atsScoreValue">--</span>
+            <small>/100</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="card card-output">
+        <div class="card__title">
+          <h2>Skill match summary</h2>
+        </div>
+        <div class="chips-group">
+          <div>
+            <h3>Matched</h3>
+            <div id="matchedChips" class="chips chips--matched">
+              <span class="chip chip--empty">Run an analysis to see matches.</span>
+            </div>
+          </div>
+          <div>
+            <h3>Missing</h3>
+            <div id="missingChips" class="chips chips--missing">
+              <span class="chip chip--empty">No results yet.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card card-output">
+        <div class="card__title">
+          <h2>Formatting risks</h2>
+        </div>
+        <ul id="formattingRisks" class="risk-list">
+          <li class="risk-list__item">No risks flagged yet.</li>
+        </ul>
+      </section>
+
+      <section class="card card-output">
+        <div class="card__title">
+          <h2>Bullet quality feedback</h2>
+        </div>
+        <ul id="bulletFeedback" class="feedback-list">
+          <li>Insights on bullet clarity and variety will appear here.</li>
+        </ul>
+      </section>
+
+      <section class="card card-output">
+        <div class="card__title">
+          <h2>Suggested improvements</h2>
+        </div>
+        <ul id="atsSuggestions" class="feedback-list">
+          <li>Actionable tips will populate after analysis.</li>
+        </ul>
+      </section>
+
+      <section class="card card-output">
+        <div class="card__title">
+          <h2>Optional rewritten bullets</h2>
+        </div>
+        <div id="rewrittenBullets" class="rewrite-list">
+          <p>Existing bullet rewrites will show up here when available.</p>
+        </div>
+      </section>
+    </div>
+    <div class="loading-indicator" aria-hidden="true"></div>
+    <script src="ats.js"></script>
+  </body>
+</html>

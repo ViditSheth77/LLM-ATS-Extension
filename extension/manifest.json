@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "LLM Trust Lens + ATS Resume Checker",
+  "description": "Phase 0 shell for Trust Lens and ATS Resume Checker tools.",
+  "version": "0.0.1",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "LLM Trust Lens + ATS Resume Checker"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "icons": {
+    "16": "assets/icon16.png",
+    "32": "assets/icon32.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "contentScript.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "panels/*.html",
+        "panels/*.css",
+        "panels/*.js",
+        "inpage/*.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}
